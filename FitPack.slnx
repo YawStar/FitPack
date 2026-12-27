@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FitPack.App/FitPack.App.csproj" />
+    <Project Path="src/FitPack.Core/FitPack.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FitPack.Core.Tests/FitPack.Core.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,19 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="YawStar.FitPack.App.App"
+             RequestedThemeVariant="Light">
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Button.icon">
+      <Setter Property="CornerRadius" Value="19" />
+    </Style>
+    <Style Selector="Button.icon:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#2A3547" />
+      <Setter Property="CornerRadius" Value="19" />
+    </Style>
+    <Style Selector="Button.icon:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="#35445C" />
+      <Setter Property="CornerRadius" Value="19" />
+    </Style>
+  </Application.Styles>
+</Application>

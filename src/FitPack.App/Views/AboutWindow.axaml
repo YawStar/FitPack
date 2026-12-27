@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="YawStar.FitPack.App.Views.AboutWindow"
+        Title="About YawStar FitPack" Width="460" SizeToContent="Height"
+        CanResize="False" WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="0,0,0,16" Spacing="10">
+    <Border Background="#1C2430" Padding="16,12">
+      <StackPanel Spacing="2">
+        <TextBlock Text="YawStar FitPack" FontSize="20" FontWeight="Bold" Foreground="White" />
+        <TextBlock Text="Select files that fit your Total Size" FontSize="12" Foreground="#B9C4D4" />
+      </StackPanel>
+    </Border>
+    <Grid Margin="18,4,18,0" ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="App name:" FontWeight="Bold" />
+      <TextBlock Grid.Row="0" Grid.Column="1" Text="YawStar FitPack" />
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="Programmer:" FontWeight="Bold" />
+      <TextBlock Grid.Row="1" Grid.Column="1" Text="YawHackka" />
+      <TextBlock Grid.Row="2" Grid.Column="0" Text="Organization:" FontWeight="Bold" />
+      <TextBlock Grid.Row="2" Grid.Column="1" Text="YawStar" />
+      <TextBlock Grid.Row="3" Grid.Column="0" Text="Version:" FontWeight="Bold" />
+      <TextBlock Grid.Row="3" Grid.Column="1" Text="1.0.2.6" />
+      <TextBlock Grid.Row="4" Grid.Column="0" Text="Released:" FontWeight="Bold" />
+      <TextBlock Grid.Row="4" Grid.Column="1" Text="2.Jan.2027" />
+      <TextBlock Grid.Row="5" Grid.Column="0" Text="GitHub:" FontWeight="Bold" />
+      <Button Grid.Row="5" Grid.Column="1" Content="https://github.com/YawStar/FitPack"
+              Background="Transparent" BorderThickness="0" Foreground="#12A5B4"
+              Padding="0" HorizontalAlignment="Left" Click="OnGitHub" />
+    </Grid>
+    <Button Content="Donate: https://yawstardancebox.github.io/donate"
+            Margin="18,0" Background="Transparent" BorderThickness="0"
+            Foreground="#12A5B4" Padding="0" HorizontalAlignment="Left" Click="OnDonate" />
+    <Button Content="Close" Margin="18,4,18,0" HorizontalAlignment="Right"
+            Padding="18,7" Click="OnClose" />
+  </StackPanel>
+</Window>

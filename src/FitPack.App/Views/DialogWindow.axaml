@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="YawStar.FitPack.App.Views.DialogWindow"
+        Title="YawStar FitPack" Width="440" SizeToContent="Height"
+        CanResize="False" WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="18" Spacing="14">
+    <TextBlock x:Name="MessageText" TextWrapping="Wrap" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button x:Name="CancelButton" Content="Cancel" Padding="16,7" Click="OnCancel" />
+      <Button x:Name="OkButton" Content="OK" Padding="16,7" Click="OnOk"
+              Background="#0E7C86" Foreground="White" FontWeight="Bold" />
+    </StackPanel>
+  </StackPanel>
+</Window>
