@@ -79,21 +79,6 @@ Open the Log window with the scroll-text icon at the bottom-right
 of the main window. **Clear Log** clears the view and deletes the
 saved log files.
 
-## PowerShell Editions
-
-The original PowerShell versions are kept in [`scripts/`](scripts/):
-
-| File | Description |
-| --- | --- |
-| `YawStar-FitPack-GUI.ps1` | Windows GUI (WinForms) |
-| `YawStar-FitPack-GUI.bat` | Double-click launcher for the GUI |
-| `YawStar-FitPack.ps1` | Interactive menu version (Windows / Linux) |
-
-Run the GUI without the `.bat` launcher:
-
-```powershell
-powershell -STA -ExecutionPolicy Bypass -File .\YawStar-FitPack-GUI.ps1
-```
 
 ## Build from Source
 
