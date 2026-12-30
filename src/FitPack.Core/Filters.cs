@@ -57,15 +57,27 @@ public sealed class ExcludeMatcher
         if (_patterns.Count == 0) return false;
         string name = Path.GetFileName(fullPath);
         string relative = name;
-        try
+
+        string fullNorm = fullPath.Replace('\\', '/').TrimEnd('/');
+        string sourceNorm = sourcePath.Replace('\\', '/').TrimEnd('/');
+
+        if (!string.IsNullOrEmpty(sourceNorm) &&
+            fullNorm.StartsWith(sourceNorm + "/", StringComparison.OrdinalIgnoreCase))
         {
-            string prefix = Path.GetFullPath(sourcePath)
-                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
-                + Path.DirectorySeparatorChar;
-            if (fullPath.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
-                relative = fullPath[prefix.Length..];
+            relative = fullNorm[(sourceNorm.Length + 1)..];
         }
-        catch { /* keep file name only */ }
+        else
+        {
+            try
+            {
+                string prefix = Path.GetFullPath(sourcePath)
+                    .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                    + Path.DirectorySeparatorChar;
+                if (fullPath.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                    relative = fullPath[prefix.Length..];
+            }
+            catch { /* keep file name only */ }
+        }
 
         string[] segments = relative.Split(['\\', '/'],
             StringSplitOptions.RemoveEmptyEntries);
