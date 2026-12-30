@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using YawStar.FitPack.App.Services;
 using YawStar.FitPack.App.ViewModels;
 
 namespace YawStar.FitPack.App.Views;
@@ -44,6 +45,9 @@ public partial class MainWindow : Window
             var log = new LogWindow();
             await log.ShowDialog(this);
         };
+        ViewModel.SetTaskbarProgress = (state, percent) =>
+            WindowsTaskbarProgress.Set(
+                TryGetPlatformHandle()?.Handle ?? IntPtr.Zero, state, percent);
     }
 
     private async void OnBrowseSource(object? sender, RoutedEventArgs e)

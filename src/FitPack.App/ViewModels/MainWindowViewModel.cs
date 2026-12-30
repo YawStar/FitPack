@@ -20,6 +20,10 @@ public partial class MainWindowViewModel : ObservableObject
     public Func<string, string, Task<bool>>? ConfirmAsync { get; set; }
     public Func<Task>? ShowAboutAsync { get; set; }
     public Func<Task>? ShowLogAsync { get; set; }
+    public Action<TaskbarProgressState, double>? SetTaskbarProgress { get; set; }
+
+    private void Taskbar(TaskbarProgressState state, double percent = 0) =>
+        SetTaskbarProgress?.Invoke(state, percent);
 
     public MainWindowViewModel(SettingsService settings)
     {
@@ -61,7 +65,37 @@ public partial class MainWindowViewModel : ObservableObject
     public bool CanCancel => IsBusy;
 
     partial void OnSourcePathChanged(string value) => ClearSelection();
-    partial void OnDestinationPathChanged(string value) => ClearSelection();
+
+    // Choosing the Destination after Preview must not wipe the selection:
+    // the normal flow is Preview first, then pick where to Copy/Cut to.
+    // Only clear when the new Destination actually contains selected
+    // files (Destination inside Source), since those files would have
+    // been excluded from the scan had the Destination been set earlier.
+    partial void OnDestinationPathChanged(string value)
+    {
+        if (IsBusy || _selection is null || _selection.Files.Count == 0)
+            return;
+        string destination = value.Trim();
+        if (string.IsNullOrWhiteSpace(destination))
+            return;
+        bool containsSelected;
+        try
+        {
+            containsSelected = _selection.Files.Any(
+                file => IsSameOrInside(file.FullPath, destination));
+        }
+        catch
+        {
+            // Half-typed path; leave the selection alone.
+            return;
+        }
+        if (!containsSelected)
+            return;
+        ClearSelection();
+        StatusText = "Destination contains selected files. Run START Preview again.";
+        AppLog.Warn(
+            "Preview cleared: Destination contains selected files.");
+    }
     partial void OnTotalSizeNumberChanged(string value) => ClearSelection();
     partial void OnSelectedUnitChanged(string value) => ClearSelection();
     partial void OnCustomExtensionsChanged(string value) => ClearSelection();
@@ -139,6 +173,7 @@ public partial class MainWindowViewModel : ObservableObject
         _cts = new CancellationTokenSource();
         ProgressValue = 0;
         StatusText = "Scanning...";
+        Taskbar(TaskbarProgressState.Indeterminate);
         AppLog.Info(
             $"Preview started. Source: {source} | Total Size: " +
             $"{TotalSizeNumber.Trim()} {SelectedUnit} | Extensions: " +
@@ -204,17 +239,20 @@ public partial class MainWindowViewModel : ObservableObject
                 StatusText = $"Preview ready: {scan.Files.Count} candidate files.{extra}";
             }
             ProgressValue = selection.FillPercent;
+            Taskbar(TaskbarProgressState.NoProgress);
         }
         catch (OperationCanceledException)
         {
             StatusText = "Preview cancelled.";
             AppLog.Warn("Preview cancelled by user.");
+            Taskbar(TaskbarProgressState.NoProgress);
             ClearSelection();
         }
         catch (Exception ex)
         {
             StatusText = "Preview failed.";
             AppLog.Error($"Preview failed: {ex.Message}");
+            Taskbar(TaskbarProgressState.NoProgress);
             await Message("YawStar FitPack", ex.Message);
         }
         finally
@@ -326,12 +364,14 @@ public partial class MainWindowViewModel : ObservableObject
         IsBusy = true;
         _cts = new CancellationTokenSource();
         ProgressValue = 0;
+        Taskbar(TaskbarProgressState.Normal, 0);
         try
         {
             var progress = new Progress<OperationProgress>(p =>
             {
                 ProgressValue = p.Percent;
                 StatusText = $"{verb}: {p.CurrentFile}  ({p.Percent:0}%)";
+                Taskbar(TaskbarProgressState.Normal, p.Percent);
             });
             var result = await FileOperator.ExecuteAsync(
                 action,
@@ -354,10 +394,16 @@ public partial class MainWindowViewModel : ObservableObject
                 await Message("YawStar FitPack",
                     "Some files failed:\n\n" + string.Join("\n", result.Failures.Take(20)));
             }
+            Taskbar(
+                result.Failures.Count > 0 ? TaskbarProgressState.Error
+                : result.Cancelled ? TaskbarProgressState.Paused
+                : TaskbarProgressState.NoProgress,
+                ProgressValue);
             ClearSelectionAfterAction();
         }
         catch (Exception ex)
         {
+            Taskbar(TaskbarProgressState.Error, ProgressValue);
             StatusText = $"{verb} failed.";
             AppLog.Error($"{verb} failed: {ex.Message}");
             await Message("YawStar FitPack", ex.Message);
@@ -376,6 +422,17 @@ public partial class MainWindowViewModel : ObservableObject
         Rows.Clear();
         SummaryText = "Done. Run START Preview again for a new selection.";
         OnPropertyChanged(nameof(CanAct));
+    }
+
+    private static bool IsSameOrInside(string path, string folder)
+    {
+        string p = Path.GetFullPath(path)
+            .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        string f = Path.GetFullPath(folder)
+            .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        return p.Equals(f, StringComparison.OrdinalIgnoreCase) ||
+               p.StartsWith(f + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) ||
+               p.StartsWith(f + Path.AltDirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
     }
 
     private static bool PathsEqual(string a, string b)

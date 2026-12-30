@@ -44,6 +44,8 @@ for you in seconds.
 - **Preview first** — see the selected files with Total, Remaining,
   and Fill % before anything is touched.
 - **Copy / Cut / Delete** — with progress bar and Cancel.
+  On Windows, progress also shows on the taskbar button
+  (green running, yellow cancelled, red on failures).
   Duplicate names in the destination are renamed (`_1`, `_2`, ...)
   instead of being overwritten.
 - **Light / Dark Mode** — remembered between runs.

@@ -1,5 +1,25 @@
 # YawStar FitPack Patch History
 
+## 2026-12-29 - Windows taskbar progress
+
+- Copy/Cut/Delete now show progress on the Windows taskbar
+  button (ITaskbarList3), matching the in-window progress bar:
+  green while running, yellow (paused) when cancelled, red
+  when some files failed, cleared on success.
+- START Preview shows the indeterminate taskbar animation
+  while scanning/calculating.
+- No-op on Linux/macOS.
+
+## 2026-12-24 - Destination after Preview
+
+- Fixed the Preview selection being cleared when the Destination
+  Path was chosen or typed after running START Preview. The normal
+  flow (Preview first, then choose Destination, then Copy/Cut) now
+  keeps the selected files.
+- The selection is only cleared when the new Destination actually
+  contains selected files (Destination inside Source), with a
+  status message asking to run START Preview again.
+
 ## 2026-12-24 - README
 
 - Rewrote `README.md` in YawStar style: centered app icon,
