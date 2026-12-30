@@ -15,5 +15,14 @@
       <Setter Property="Background" Value="#35445C" />
       <Setter Property="CornerRadius" Value="19" />
     </Style>
+    <Style Selector="Button.link">
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.link:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.link:pointerover TextBlock">
+      <Setter Property="TextDecorations" Value="Underline" />
+    </Style>
   </Application.Styles>
 </Application>
