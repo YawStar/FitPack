@@ -1,5 +1,12 @@
 # YawStar FitPack Patch History
 
+## 2026-12-24 - About link underline
+
+- About GitHub/Donate links keep the dark blue color (`#0969DA`)
+  in both Light and Dark Mode.
+- Hovering a link now underlines its text (and the pointer is a
+  hand); moving the pointer away removes the underline.
+
 ## 2026-12-24 - About link color
 
 - About GitHub/Donate links now use a darker blue in Light Mode

@@ -23,14 +23,18 @@
       <TextBlock Grid.Row="4" Grid.Column="1" Text="2.Jan.2027" />
       <TextBlock Grid.Row="5" Grid.Column="0" Text="GitHub:" FontWeight="Bold" />
       <Button Grid.Row="5" Grid.Column="1" Classes="link"
-              Content="https://github.com/YawStar/FitPack"
               Background="Transparent" BorderThickness="0"
-              Padding="0" HorizontalAlignment="Left" Cursor="Hand" Click="OnGitHub" />
+              Padding="0" HorizontalAlignment="Left" Cursor="Hand" Click="OnGitHub"
+              PointerEntered="OnLinkPointerEntered" PointerExited="OnLinkPointerExited">
+        <TextBlock x:Name="GitHubLinkText" Text="https://github.com/YawStar/FitPack" />
+      </Button>
       <TextBlock Grid.Row="6" Grid.Column="0" Text="Donate:" FontWeight="Bold" />
       <Button Grid.Row="6" Grid.Column="1" Classes="link"
-              Content="https://yawstardancebox.github.io/donate"
               Background="Transparent" BorderThickness="0"
-              Padding="0" HorizontalAlignment="Left" Cursor="Hand" Click="OnDonate" />
+              Padding="0" HorizontalAlignment="Left" Cursor="Hand" Click="OnDonate"
+              PointerEntered="OnLinkPointerEntered" PointerExited="OnLinkPointerExited">
+        <TextBlock x:Name="DonateLinkText" Text="https://yawstardancebox.github.io/donate" />
+      </Button>
     </Grid>
     <Button Content="Close" Margin="18,4,18,0" HorizontalAlignment="Right"
             Padding="18,7" Click="OnClose" />

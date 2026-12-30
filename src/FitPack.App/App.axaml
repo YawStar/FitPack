@@ -15,7 +15,7 @@
           <SolidColorBrush x:Key="AppBackgroundBrush" Color="#0A0A0D" />
           <SolidColorBrush x:Key="AppSurfaceBrush" Color="#15181F" />
           <SolidColorBrush x:Key="AppInputBrush" Color="#11141A" />
-          <SolidColorBrush x:Key="AppLinkBrush" Color="#58A6FF" />
+          <SolidColorBrush x:Key="AppLinkBrush" Color="#0969DA" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
