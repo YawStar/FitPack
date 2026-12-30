@@ -1,5 +1,13 @@
 # YawStar FitPack Patch History
 
+## 2026-12-24 - README
+
+- Rewrote `README.md` in YawStar style: centered app icon,
+  Platform/.NET/Avalonia/Version/Status badges, About, Key
+  Features, How to Use, Log Files, PowerShell Editions,
+  Build from Source, Project Structure, Tech Stack,
+  Contributing, Support (Donate), and Credits.
+
 ## 2026-12-24 - Log icon
 
 - Replaced the bottom-right Log button icon from Lucide
