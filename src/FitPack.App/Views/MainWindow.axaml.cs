@@ -39,6 +39,11 @@ public partial class MainWindow : Window
             var about = new AboutWindow();
             await about.ShowDialog(this);
         };
+        ViewModel.ShowLogAsync = async () =>
+        {
+            var log = new LogWindow();
+            await log.ShowDialog(this);
+        };
     }
 
     private async void OnBrowseSource(object? sender, RoutedEventArgs e)

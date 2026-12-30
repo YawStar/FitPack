@@ -1,5 +1,20 @@
 # YawStar FitPack Patch History
 
+## 2026-12-24 - Log system
+
+- Added a log system. App start, Preview start/result,
+  Copy/Cut/Delete start/result and per-file failures,
+  cancellations, errors, and theme changes are logged with
+  timestamps.
+- Logs are saved per day under the app data folder:
+  `YawStar/YawStar FitPack/logs/fitpack-YYYY-MM-DD.log`
+  (on Windows: `%AppData%\YawStar\YawStar FitPack\logs\`).
+- The Lucide scroll icon button at the bottom-right opens the
+  Log window, which auto-scrolls to the newest entry and shows
+  the current log file path.
+- Clear Log in the Log window clears the view and deletes the
+  saved log files, then starts a fresh log.
+
 ## 2026-12-24 - Button icons and large-scan fill fix
 
 - Copy, Cut, Delete, and Cancel buttons now show their Lucide

@@ -19,10 +19,12 @@ public partial class MainWindowViewModel : ObservableObject
     public Func<string, string, Task>? ShowMessageAsync { get; set; }
     public Func<string, string, Task<bool>>? ConfirmAsync { get; set; }
     public Func<Task>? ShowAboutAsync { get; set; }
+    public Func<Task>? ShowLogAsync { get; set; }
 
     public MainWindowViewModel(SettingsService settings)
     {
         _settings = settings;
+        AppLog.Info("YawStar FitPack started.");
         IsDarkTheme = Application.Current?.RequestedThemeVariant == ThemeVariant.Dark;
     }
 
@@ -119,6 +121,7 @@ public partial class MainWindowViewModel : ObservableObject
         string source = SourcePath.Trim();
         if (string.IsNullOrWhiteSpace(source) || !Directory.Exists(source))
         {
+            AppLog.Warn($"Preview: Source Path does not exist: {source}");
             await Message("YawStar FitPack", "Source Path does not exist.");
             return;
         }
@@ -136,6 +139,11 @@ public partial class MainWindowViewModel : ObservableObject
         _cts = new CancellationTokenSource();
         ProgressValue = 0;
         StatusText = "Scanning...";
+        AppLog.Info(
+            $"Preview started. Source: {source} | Total Size: " +
+            $"{TotalSizeNumber.Trim()} {SelectedUnit} | Extensions: " +
+            $"{ExtensionPresets[SelectedPresetIndex]} | SubFolders: {IncludeSubFolders}" +
+            (string.IsNullOrWhiteSpace(ExcludeText) ? "" : $" | Exclude: {ExcludeText.Trim()}"));
         try
         {
             var scanProgress = new Progress<int>(count =>
@@ -178,6 +186,12 @@ public partial class MainWindowViewModel : ObservableObject
             if (scan.UnreadableFolderCount > 0)
                 extra += $" {scan.UnreadableFolderCount} folders could not be read.";
 
+            AppLog.Info(
+                $"Preview ready: {scan.Files.Count} candidate files, " +
+                $"{selection.Files.Count} selected, total " +
+                $"{SizeParser.FormatSize(selection.TotalBytes)} of " +
+                $"{SizeParser.FormatSize(selection.CapacityBytes)}, " +
+                $"fill {selection.FillPercent:0.00}%.{extra}");
             if (selection.Files.Count == 0)
             {
                 StatusText = "No matching files found." + extra;
@@ -194,11 +208,13 @@ public partial class MainWindowViewModel : ObservableObject
         catch (OperationCanceledException)
         {
             StatusText = "Preview cancelled.";
+            AppLog.Warn("Preview cancelled by user.");
             ClearSelection();
         }
         catch (Exception ex)
         {
             StatusText = "Preview failed.";
+            AppLog.Error($"Preview failed: {ex.Message}");
             await Message("YawStar FitPack", ex.Message);
         }
         finally
@@ -225,7 +241,11 @@ public partial class MainWindowViewModel : ObservableObject
     private Task DeleteAsync() => ExecuteAsync(FileActionKind.Delete);
 
     [RelayCommand(CanExecute = nameof(CanCancel))]
-    private void Cancel() => _cts?.Cancel();
+    private void Cancel()
+    {
+        AppLog.Warn("Cancel requested.");
+        _cts?.Cancel();
+    }
 
     [RelayCommand]
     private void ToggleTheme()
@@ -235,6 +255,7 @@ public partial class MainWindowViewModel : ObservableObject
         if (Application.Current is not null)
             Application.Current.RequestedThemeVariant = theme;
         _settings.SaveTheme(theme);
+        AppLog.Info($"Theme changed to {(IsDarkTheme ? "Dark" : "Light")} Mode.");
     }
 
     [RelayCommand]
@@ -242,6 +263,13 @@ public partial class MainWindowViewModel : ObservableObject
     {
         if (ShowAboutAsync is not null)
             await ShowAboutAsync();
+    }
+
+    [RelayCommand]
+    private async Task LogAsync()
+    {
+        if (ShowLogAsync is not null)
+            await ShowLogAsync();
     }
 
     private async Task ExecuteAsync(FileActionKind action)
@@ -285,7 +313,15 @@ public partial class MainWindowViewModel : ObservableObject
             : $"{verb} {_selection.Files.Count} files " +
               $"({SizeParser.FormatSize(_selection.TotalBytes)}) to:\n{destination}";
         bool ok = ConfirmAsync is null || await ConfirmAsync("YawStar FitPack", confirmText);
-        if (!ok) return;
+        if (!ok)
+        {
+            AppLog.Info($"{verb} cancelled at confirmation.");
+            return;
+        }
+        AppLog.Info(
+            $"{verb} started: {_selection.Files.Count} files " +
+            $"({SizeParser.FormatSize(_selection.TotalBytes)})" +
+            (action == FileActionKind.Delete ? "." : $" to {destination}"));
 
         IsBusy = true;
         _cts = new CancellationTokenSource();
@@ -304,6 +340,11 @@ public partial class MainWindowViewModel : ObservableObject
                 progress,
                 _cts.Token);
 
+            AppLog.Info(
+                $"{verb} {(result.Cancelled ? "cancelled" : "finished")}: " +
+                $"{result.Succeeded} succeeded, {result.Failures.Count} failed.");
+            foreach (string failure in result.Failures)
+                AppLog.Error($"{verb} failed: {failure}");
             StatusText = result.Cancelled
                 ? $"{verb} cancelled. {result.Succeeded} files done."
                 : $"{verb} finished. {result.Succeeded} files done.";
@@ -318,6 +359,7 @@ public partial class MainWindowViewModel : ObservableObject
         catch (Exception ex)
         {
             StatusText = $"{verb} failed.";
+            AppLog.Error($"{verb} failed: {ex.Message}");
             await Message("YawStar FitPack", ex.Message);
         }
         finally
