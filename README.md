@@ -10,7 +10,7 @@
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](#)
 [![Avalonia](https://img.shields.io/badge/UI-Avalonia-8B5CF6)](#)
 [![Version](https://img.shields.io/badge/Version-1.0.2.6-green)](#)
-[![Status](https://img.shields.io/badge/Status-In%20Development-orange)](#)
+[![Status](https://img.shields.io/badge/Status-Active-brightgreen)](#)
 
 </div>
 
@@ -79,22 +79,22 @@ Open the Log window with the scroll-text icon at the bottom-right
 of the main window. **Clear Log** clears the view and deletes the
 saved log files.
 
-
 ## Build from Source
 
 Requirements: **.NET 10 SDK**. No Visual Studio needed.
 
-```powershell
+```bash
 # Run the app
 dotnet run --project src/FitPack.App
 
 # Run the core tests
 dotnet run --project tests/FitPack.Core.Tests -c Release
+
 ```
 
 Publish a self-contained build:
 
-```powershell
+```bash
 # Windows
 dotnet publish src/FitPack.App -c Release -r win-x64 --self-contained true
 
@@ -103,10 +103,11 @@ dotnet publish src/FitPack.App -c Release -r linux-x64 --self-contained true
 
 # macOS (Apple Silicon)
 dotnet publish src/FitPack.App -c Release -r osx-arm64 --self-contained true
+
 ```
 
 GitHub Actions also builds Windows and Linux artifacts on every push
-(see [`.github/workflows/build.yml`](.github/workflows/build.yml)).
+(see [`.github/workflows/build.yml`](https://www.google.com/search?q=.github/workflows/build.yml)).
 
 ## Project Structure
 
@@ -121,22 +122,22 @@ FitPack/
 │       └── Views/           # Main, About, Dialog, Log windows
 ├── tests/
 │   └── FitPack.Core.Tests/  # Core logic tests
-├── scripts/                 # PowerShell GUI + menu editions
 ├── PATCH_HISTORY.md         # Change history (newest first)
 └── README.md
+
 ```
 
 ## Tech Stack
 
-- **Language:** C#
-- **Runtime:** .NET 10
-- **UI:** Avalonia 11.3 (Fluent theme), CommunityToolkit.Mvvm
-- **Icons:** [Lucide](https://lucide.dev) icon paths
+* **Language:** C#
+* **Runtime:** .NET 10
+* **UI:** Avalonia 11.3 (Fluent theme), CommunityToolkit.Mvvm
+* **Icons:** [Lucide](https://lucide.dev) icon paths
 
 ## Contributing
 
 Issues and pull requests are welcome. Please check
-[`PATCH_HISTORY.md`](PATCH_HISTORY.md) for recent changes before
+[`PATCH_HISTORY.md`](https://www.google.com/search?q=PATCH_HISTORY.md) for recent changes before
 starting work, and add a newest-first entry there for your change.
 
 ## Support
@@ -144,12 +145,12 @@ starting work, and add a newest-first entry there for your change.
 If YawStar FitPack is useful to you, consider supporting the
 developer:
 
-- **Donate:** https://yawstardancebox.github.io/donate
+* **Donate:** https://yawstardancebox.github.io/donate
 
 ## Credits
 
-- **Programmer:** YawHackka
-- **Organization:** YawStar
-- **Version:** 1.0.2.6
-- **Released:** 2.Jan.2027
-- **GitHub:** https://github.com/YawStar/FitPack
+* **Programmer:** YawHackka
+* **Organization:** YawStar
+* **Version:** 1.0.2.6
+* **Released:** 30.Dec.2026
+* **GitHub:** https://github.com/YawStar/FitPack
