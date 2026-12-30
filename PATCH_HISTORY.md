@@ -1,5 +1,14 @@
 # YawStar FitPack Patch History
 
+## 2026-12-24 - Startup position and Dark Mode color
+
+- The main window now opens centered on the screen
+  (`WindowStartupLocation="CenterScreen"`).
+- Dark Mode background changed from pure black to the softer
+  dark blue-black `#0A0A0D` from the user's reference image,
+  with matching surface (`#15181F`) and input (`#11141A`)
+  colors. Light Mode background is `#F0F2F5`.
+
 ## 2026-12-24 - About link fix
 
 - About dialog: "Donate:" is now a normal bold label like "GitHub:",
