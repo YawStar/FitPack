@@ -24,12 +24,12 @@
       <TextBlock Grid.Row="5" Grid.Column="0" Text="GitHub:" FontWeight="Bold" />
       <Button Grid.Row="5" Grid.Column="1" Classes="link"
               Content="https://github.com/YawStar/FitPack"
-              Background="Transparent" BorderThickness="0" Foreground="#12A5B4"
+              Background="Transparent" BorderThickness="0"
               Padding="0" HorizontalAlignment="Left" Cursor="Hand" Click="OnGitHub" />
       <TextBlock Grid.Row="6" Grid.Column="0" Text="Donate:" FontWeight="Bold" />
       <Button Grid.Row="6" Grid.Column="1" Classes="link"
               Content="https://yawstardancebox.github.io/donate"
-              Background="Transparent" BorderThickness="0" Foreground="#12A5B4"
+              Background="Transparent" BorderThickness="0"
               Padding="0" HorizontalAlignment="Left" Cursor="Hand" Click="OnDonate" />
     </Grid>
     <Button Content="Close" Margin="18,4,18,0" HorizontalAlignment="Right"

@@ -1,5 +1,12 @@
 # YawStar FitPack Patch History
 
+## 2026-12-24 - About link color
+
+- About GitHub/Donate links now use a darker blue in Light Mode
+  (`#0969DA`) so they are easy to see, and a lighter blue in
+  Dark Mode (`#58A6FF`). Hover keeps the link color with the
+  underline and hand pointer.
+
 ## 2026-12-24 - Startup position and Dark Mode color
 
 - The main window now opens centered on the screen

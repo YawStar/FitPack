@@ -9,11 +9,13 @@
           <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F0F2F5" />
           <SolidColorBrush x:Key="AppSurfaceBrush" Color="#FFFFFF" />
           <SolidColorBrush x:Key="AppInputBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="AppLinkBrush" Color="#0969DA" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="AppBackgroundBrush" Color="#0A0A0D" />
           <SolidColorBrush x:Key="AppSurfaceBrush" Color="#15181F" />
           <SolidColorBrush x:Key="AppInputBrush" Color="#11141A" />
+          <SolidColorBrush x:Key="AppLinkBrush" Color="#58A6FF" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
@@ -33,9 +35,14 @@
     </Style>
     <Style Selector="Button.link">
       <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Foreground" Value="{DynamicResource AppLinkBrush}" />
+    </Style>
+    <Style Selector="Button.link:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource AppLinkBrush}" />
     </Style>
     <Style Selector="Button.link:pointerover /template/ ContentPresenter">
       <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource AppLinkBrush}" />
     </Style>
     <Style Selector="Button.link:pointerover TextBlock">
       <Setter Property="TextDecorations" Value="Underline" />
