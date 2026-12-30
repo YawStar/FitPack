@@ -4,7 +4,7 @@
         Title="YawStar FitPack - Log"
         Width="760" Height="480"
         MinWidth="520" MinHeight="320"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner" Icon="/Assets/app-icon.png">
   <Grid RowDefinitions="*,Auto" Margin="14">
     <ListBox x:Name="LogList" Grid.Row="0" FontFamily="Consolas,Menlo,monospace"
              FontSize="12" />

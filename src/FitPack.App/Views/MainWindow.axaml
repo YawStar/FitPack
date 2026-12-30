@@ -5,7 +5,7 @@
         x:DataType="vm:MainWindowViewModel"
         Title="YawStar FitPack"
         Width="840" Height="660" MinWidth="840" MinHeight="660"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen" Icon="/Assets/app-icon.png">
   <Grid RowDefinitions="Auto,*">
     <!-- Header -->
     <Border Grid.Row="0" Background="#1C2430" Padding="16,12">

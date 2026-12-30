@@ -1,5 +1,14 @@
 # YawStar FitPack Patch History
 
+## 2026-12-24 - App icon
+
+- Added the user-supplied app icon (`app-icon.ico` /
+  `app-icon.png`, folder with caliper showing 4.96 GB) under
+  `src/FitPack.App/Assets/`.
+- The .ico is the application icon (exe / taskbar on Windows);
+  the .png is the window icon for the main, About, dialog, and
+  Log windows, and is shown in the About header.
+
 ## 2026-12-24 - Log system
 
 - Added a log system. App start, Preview start/result,

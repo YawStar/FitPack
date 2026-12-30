@@ -2,12 +2,16 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="YawStar.FitPack.App.Views.AboutWindow"
         Title="About YawStar FitPack" Width="460" SizeToContent="Height"
-        CanResize="False" WindowStartupLocation="CenterOwner">
+        CanResize="False" WindowStartupLocation="CenterOwner" Icon="/Assets/app-icon.png">
   <StackPanel Margin="0,0,0,16" Spacing="10">
     <Border Background="#1C2430" Padding="16,12">
-      <StackPanel Spacing="2">
-        <TextBlock Text="YawStar FitPack" FontSize="20" FontWeight="Bold" Foreground="White" />
-        <TextBlock Text="Select files that fit your Total Size" FontSize="12" Foreground="#B9C4D4" />
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Image Source="/Assets/app-icon.png" Width="48" Height="48"
+               VerticalAlignment="Center" />
+        <StackPanel Spacing="2" VerticalAlignment="Center">
+          <TextBlock Text="YawStar FitPack" FontSize="20" FontWeight="Bold" Foreground="White" />
+          <TextBlock Text="Select files that fit your Total Size" FontSize="12" Foreground="#B9C4D4" />
+        </StackPanel>
       </StackPanel>
     </Border>
     <Grid Margin="18,4,18,0" ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
