@@ -1,5 +1,10 @@
 # YawStar FitPack Patch History
 
+## 2026-12-24 - Log icon
+
+- Replaced the bottom-right Log button icon from Lucide
+  `scroll` to Lucide `scroll-text` (scroll with text lines).
+
 ## 2026-12-24 - Delete button colors
 
 - Delete button text now uses the normal button text color
