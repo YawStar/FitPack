@@ -1,5 +1,17 @@
 # YawStar FitPack Patch History
 
+## 2026-12-24 - Button icons and large-scan fill fix
+
+- Copy, Cut, Delete, and Cancel buttons now show their Lucide
+  icons (copy, scissors, trash, circle-x) next to the text.
+  Icon color follows the button text color in Light/Dark Mode
+  and when disabled; Delete stays red.
+- Fixed Preview under-filling with very large candidate counts
+  (user screenshot: 53275 candidates filled only 49.56%).
+  The solver now uses a bitset DP with checkpoints for large
+  counts instead of coarsening the rounding unit, so the fill
+  stays close to 100% (test: 20000 files fill 99.75%).
+
 ## 2026-12-24 - About link underline
 
 - About GitHub/Donate links keep the dark blue color (`#0969DA`)

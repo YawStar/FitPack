@@ -116,11 +116,71 @@
       <StackPanel Grid.Row="6" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
         <Button Content="START Preview" Command="{Binding PreviewCommand}"
                 Background="#0E7C86" Foreground="White" FontWeight="Bold" Padding="16,8" />
-        <Button Content="Copy" Command="{Binding CopyCommand}" Padding="16,8" />
-        <Button Content="Cut" Command="{Binding CutCommand}" Padding="16,8" />
-        <Button Content="Delete" Command="{Binding DeleteCommand}"
-                Foreground="#C0392B" Padding="16,8" />
-        <Button Content="Cancel" Command="{Binding CancelCommand}" Padding="16,8" />
+        <Button Command="{Binding CopyCommand}" Padding="16,8">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <Viewbox Width="16" Height="16" VerticalAlignment="Center">
+              <Canvas Width="24" Height="24">
+                <Rectangle Canvas.Left="8" Canvas.Top="8" Width="14" Height="14"
+                           RadiusX="2" RadiusY="2" Fill="Transparent"
+                           Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                           StrokeThickness="2" />
+                <Path Fill="Transparent" StrokeLineCap="Round" StrokeJoin="Round"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                      StrokeThickness="2"
+                      Data="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </Canvas>
+            </Viewbox>
+            <TextBlock Text="Copy" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button Command="{Binding CutCommand}" Padding="16,8">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <Viewbox Width="16" Height="16" VerticalAlignment="Center">
+              <Canvas Width="24" Height="24">
+                <Ellipse Canvas.Left="3" Canvas.Top="3" Width="6" Height="6" Fill="Transparent"
+                         Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                         StrokeThickness="2" />
+                <Ellipse Canvas.Left="3" Canvas.Top="15" Width="6" Height="6" Fill="Transparent"
+                         Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                         StrokeThickness="2" />
+                <Path Fill="Transparent" StrokeLineCap="Round" StrokeJoin="Round"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                      StrokeThickness="2"
+                      Data="M8.12 8.12 12 12 M20 4 8.12 15.88 M14.8 14.8 20 20" />
+              </Canvas>
+            </Viewbox>
+            <TextBlock Text="Cut" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button Command="{Binding DeleteCommand}" Foreground="#C0392B" Padding="16,8">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <Viewbox Width="16" Height="16" VerticalAlignment="Center">
+              <Canvas Width="24" Height="24">
+                <Path Fill="Transparent" StrokeLineCap="Round" StrokeJoin="Round"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                      StrokeThickness="2"
+                      Data="M10 11v6 M14 11v6 M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6 M3 6h18 M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </Canvas>
+            </Viewbox>
+            <TextBlock Text="Delete" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button Command="{Binding CancelCommand}" Padding="16,8">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <Viewbox Width="16" Height="16" VerticalAlignment="Center">
+              <Canvas Width="24" Height="24">
+                <Ellipse Canvas.Left="2" Canvas.Top="2" Width="20" Height="20" Fill="Transparent"
+                         Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                         StrokeThickness="2" />
+                <Path Fill="Transparent" StrokeLineCap="Round" StrokeJoin="Round"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                      StrokeThickness="2"
+                      Data="M15 9l-6 6 M9 9l6 6" />
+              </Canvas>
+            </Viewbox>
+            <TextBlock Text="Cancel" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
       </StackPanel>
 
       <Grid Grid.Row="7" RowDefinitions="Auto,Auto,*">

@@ -43,6 +43,20 @@ var files = new[]
 var selection = SubsetSumSolver.Solve(files, 496 * mb);
 AssertEqual(selection.TotalBytes, 490 * mb, "Subset-sum best total 490MB of 496MB");
 
+// Large candidate count: bitset path must still fill well.
+var random = new Random(42);
+var many = new List<FitPackFile>();
+for (int i = 0; i < 20000; i++)
+{
+    long size = random.Next(1, 200) * mb / 10;
+    many.Add(new FitPackFile($"/tmp/m{i}.mp4", $"m{i}.mp4", "/tmp", size));
+}
+var manySelection = SubsetSumSolver.Solve(many, (long)(4.96 * gb));
+AssertEqual(manySelection.FillPercent > 99.0, true,
+    $"Large-count fill {manySelection.FillPercent:0.00}% > 99%");
+AssertEqual(manySelection.TotalBytes <= (long)(4.96 * gb), true,
+    "Large-count total within capacity");
+
 string tempRoot = Path.Combine(Path.GetTempPath(), "fitpack-tests-" + Guid.NewGuid().ToString("N"));
 try
 {
