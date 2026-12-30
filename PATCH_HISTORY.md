@@ -1,5 +1,11 @@
 # YawStar FitPack Patch History
 
+## 2026-12-24 - Delete button colors
+
+- Delete button text now uses the normal button text color
+  (white in Dark Mode, black in Light Mode) instead of red.
+- Only the trash icon stays red (`#E5484D`).
+
 ## 2026-12-24 - App icon
 
 - Added the user-supplied app icon (`app-icon.ico` /
